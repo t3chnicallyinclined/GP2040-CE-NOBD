@@ -333,6 +333,8 @@ LayoutManager::LayoutList LayoutManager::getRightLayout(uint16_t index) {
             return this->drawCapcom();
         case BUTTON_LAYOUT_CAPCOM6:
             return this->drawCapcom6();
+        case BUTTON_LAYOUT_CAPCOM6_LBRB:
+            return this->drawCapcom6LBRB();
         case BUTTON_LAYOUT_SEGA2P:
             return this->drawSega2p();
         case BUTTON_LAYOUT_SEGA2P_6B:
@@ -639,6 +641,11 @@ LayoutManager::LayoutList LayoutManager::drawCapcom()
 LayoutManager::LayoutList LayoutManager::drawCapcom6()
 {
     return BUTTON_GROUP_CAPCOM6;
+}
+
+LayoutManager::LayoutList LayoutManager::drawCapcom6LBRB()
+{
+    return BUTTON_GROUP_CAPCOM6_LBRB;
 }
 
 LayoutManager::LayoutList LayoutManager::drawSticklessButtons()

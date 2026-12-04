@@ -77,6 +77,7 @@ class LayoutManager {
         LayoutList drawNoir8();
         LayoutList drawCapcom();
         LayoutList drawCapcom6();
+        LayoutList drawCapcom6LBRB();
         LayoutList drawSticklessButtons();
         LayoutList drawWasdButtons();
         LayoutList drawArcadeButtons();
