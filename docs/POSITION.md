@@ -50,6 +50,8 @@ NOBD is in the same family as features every legal controller already runs. Debo
 
 Cheating fabricates intent. An aimbot aims for you, a macro presses for you, OBD fires two buttons from one. Every cheat acts on intent you never performed. NOBD acts only on intent you physically demonstrated. One invents what you meant. The other delivers it.
 
+**Nothing about it is humanly impossible.** The impossible part is a 0ms gap. Without a window, that is what MvC2 asks for: at any real finger gap the dash splits some of the time, so a perfect record on a pass-through board means pressing both buttons at exactly the same instant, every time. No human does that. A sync window just counts two presses a few milliseconds apart as simultaneous. You still have to press both, and if you're outside the window it still drops. Press the buttons within the contract and the contract is good.
+
 NOBD breaks no existing tournament rule. It is not a macro, turbo, rapid-fire, or compound input. Whether a tournament should write a rule about it is a decision for tournament organizers and the community, not for us, and not for any other firmware project.
 
 **There is a precedent on retail hardware.** VodkaGobalsky's relay test first caught it, and lethalmonk6's Pico test confirmed it: the Xbox 360 Mad Catz TE/SE board registers both buttons 100 times out of 100 at gaps up to 3ms, where the other boards tested split them roughly 1 time in 5. It groups presses, much like NOBD does, inside closed firmware nobody can read. It has been sold and used at tournaments for years. It is one board, not the norm: the other boards tested follow the expected split rate. ([Details and numbers](WHY-NOBD.md#the-one-board-that-groups-the-xbox-360-mad-catz-te).)
