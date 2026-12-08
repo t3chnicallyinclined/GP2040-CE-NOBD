@@ -88,7 +88,7 @@ string(REGEX REPLACE "^(.......-.*)|(.......)$" "0.0.0" CMAKE_GIT_REPO_VERSION $
 if(DEFINED ENV{NOBD_RELEASE})
   set(NOBD_RELEASE $ENV{NOBD_RELEASE})
 elseif(NOT DEFINED NOBD_RELEASE)
-  set(NOBD_RELEASE "29")
+  set(NOBD_RELEASE "30")
 endif()
 set(GIT_REPO_VERSION "v${CMAKE_GIT_REPO_VERSION}-nobd-${NOBD_RELEASE}")
 
@@ -186,7 +186,11 @@ compile_proto()
 #pull in tinyUSB
 set(PICO_TINYUSB_PATH "${CMAKE_CURRENT_LIST_DIR}/lib/tinyusb")
 
-set(PICO_USE_FASTEST_SUPPORTED_CLOCK 1)
+# Default RP2040 clock (125 MHz), not the fastest supported (200 MHz). Upstream switched to 200 MHz
+# in 5a346b73 (PR #1592), and from nobd-27 some boards stopped enumerating: issue 19, an RP2040
+# Advanced Breakout Board, went 0/10 at 200 MHz and 10/10 at 125 MHz with the same build (stock
+# 0.8.0-Beta1 fails the same way, OpenStickCommunity/GP2040-CE#1853). Back to stock 0.7.12 /
+# nobd-26 behaviour, including the 120 MHz drop for USB host in GP2040::setup().
 
 # initialize the Raspberry Pi Pico SDK
 pico_sdk_init()

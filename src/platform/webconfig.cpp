@@ -1,6 +1,7 @@
 #include "config.pb.h"
 #include "base64.h"
 #include "hardware/adc.h"
+#include "hardware/watchdog.h"
 #include "addons/analog.h"
 #include "helper.h"
 
@@ -3021,6 +3022,9 @@ std::string getHeldPins()
 
     // Monitor pins for 5 seconds
     while (!_abortGetHeldPins && (getMillis() - startTime) < 5000) {
+        // This blocks the main loop for up to 5 s, longer than the 2 s watchdog armed in
+        // GP2040::run(), so feed it here or a slow press resets the board (issue 21).
+        watchdog_update();
         uint64_t newState = ~gpio_get_all64() & ((uint64_t{1} << NUM_BANK0_GPIOS) - 1);
 
         uint64_t changedPins = newState & ~oldState;

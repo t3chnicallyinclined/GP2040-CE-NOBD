@@ -76,7 +76,11 @@ const static uint32_t WATCHDOG_TIMEOUT_MS = 2000;
 void GP2040::setup() {
 	Storage::getInstance().init();
 
+	// Reduce CPU if USB host is enabled (stock 0.7.12 behaviour; PIO USB wants a 12 MHz multiple)
 	PeripheralManager::getInstance().initUSB();
+	if ( PeripheralManager::getInstance().isUSBEnabled(0) ) {
+		set_sys_clock_khz(120000, true); // Set Clock to 120MHz to avoid potential USB timing issues
+	}
 
 	// I2C & SPI rely on the system clock
 	PeripheralManager::getInstance().initSPI();
