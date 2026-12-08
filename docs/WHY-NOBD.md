@@ -1,5 +1,7 @@
 # Why NOBD Exists: The Evidence
 
+**First, a big thank you to the community.** People built test rigs, ran thousands of dashes, posted their raw data, and kept pushing until the answers were solid. Special thanks to **lethalmonk6** and **VodkaGobalsky**, whose testing is the backbone of this page, and to everyone else who tested boards, asked hard questions, and called out what didn't hold up. Their work found where my original explanation was wrong, and this page is more accurate because of it. That's exactly how this should work.
+
 NOBD rests on one claim: **Marvel vs. Capcom 2 reads the controller once per frame and only dashes when both punches are new on the same read, so a two-button press that lands a few milliseconds apart sometimes splits across the frame boundary.** That happens on every controller, at every polling rate, on Steam and on Dreamcast. NOBD's sync window closes that gap on the controller. This document is the evidence. For what NOBD is and why we think it is fair, see the **[Position Statement](POSITION.md)**.
 
 > NOBD was built for and tested on Marvel vs Capcom 2 (via Marvel vs Capcom Fighting Collection on Steam). That is the proven case. I'm a cloud engineer, not a firmware dev. If you spot something wrong, correct me. People did, and this page is better for it (see the correction below).
@@ -10,7 +12,7 @@ NOBD rests on one claim: **Marvel vs. Capcom 2 reads the controller once per fra
 
 Earlier versions of this page said that **1000Hz USB polling** was the cause: that a fast board exposes the finger gap, that Dreamcast's 60Hz read hid it, and that older, slower-polling boards grouped presses for you. **The polling part was wrong.** Controlled testing by the community shows that polling rate makes no measurable difference to dash success. What machine tests cannot show is whether the Dreamcast's frame-locked read, against the Steam build's jittery software-timed read, changes how consistent a *human* is, since players time their presses off the screen (see [Hardware-timed reads versus software-timed reads](FRAME-BOUNDARY.md#hardware-timed-reads-versus-software-timed-reads)). That is untested.
 
-The testing that settled it, with thanks:
+The testing that settled it:
 
 - **lethalmonk6**: [PCB Dash Testing](https://docs.google.com/spreadsheets/d/1SEAjRUAZCXWzIu7c6LspJc8oNkgfAmZ3ynQ_aBzLxtU). A Raspberry Pi Pico driving the buttons on Steam, 5 runs of 100 dashes per gap, across seven boards, including this firmware with the sync window off at 1000, 500, 250 and 125 Hz.
 - **VodkaGobalsky**: the [original relay-rig test](https://docs.google.com/document/d/1-kShrBweYHEj-UstW-Vx2FJ_OhwDhNQoqMzNtUNMwRw/edit) that first measured boards against arcade hardware and flagged the Xbox 360 TE.
