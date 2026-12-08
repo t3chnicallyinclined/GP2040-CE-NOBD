@@ -17,19 +17,16 @@ A controller has one job: deliver what you meant to do to the game intact.
 
 **Intent** is what you meant. "Both punches, together."
 
-**Resolution** is the window a system uses to read that intent. Nothing reads your mind, so every layer infers what you meant from a slice of time:
+Nothing reads your mind, so every layer infers what you meant from a slice of time:
 
-- The game reads at 16ms (one frame). Anything inside a frame, it treats as one intended moment.
-- Human intent lands at 2 to 8ms. Press two buttons "together" and your fingers are that far apart. That gap is one intention, not two. (Measure your own with the [Finger Gap Tester](https://github.com/t3chnicallyinclined/finger-gap-tester).)
-- USB reads at 1ms.
+- Human intent lands a few milliseconds apart. Press two buttons "together" and your fingers are that far apart. That gap is one intention, not two. (Measure your own with the [Finger Gap Tester](https://github.com/t3chnicallyinclined/finger-gap-tester).)
+- Marvel vs. Capcom 2 reads the controller once per frame, every 16.7ms, and only dashes when both punches are new on the same read.
 
-The whole problem in one line: **USB reads finer than human intent resolves.** At 1ms, a single intention spread across a 3ms finger gap is sliced into two inputs and handed to the game as if you meant them apart. That is not a quirk of the platform. It is a measurement error, reading intent at a resolution where intent does not resolve.
+The whole problem in one line: **sometimes the frame read lands between your two presses.** Then one intention arrives as two inputs, one frame apart, and the dash comes out as a jab. For a board that passes presses straight through, the chance is about the gap divided by 16.7ms: roughly 1 in 5 at a 3ms gap, 3 in 10 at 5ms. That is true on every board and at every polling rate. Polling rate is not the cause; community testing (see [Why NOBD Exists](WHY-NOBD.md)) showed it makes no difference.
 
-Every input layer is already an intent-reading system. The 16ms frame, input buffers, debounce, and SOCD cleaning all exist to infer what you meant from imperfect signals. Intent is not a word invented to defend NOBD. It is the operating principle the whole stack already runs on.
+Every input layer is already an intent-reading system. Input buffers, debounce, and SOCD cleaning all exist to infer what you meant from imperfect signals. Many fighting games accept a second button a frame or more late for exactly this reason ([the list, with sources](FRAME-BOUNDARY.md)). MvC2 never did.
 
-NOBD restores a window wide enough to hold one human intent, and aims it at your press so it never slices one in half.
-
-USB polling already samples input on a fixed 1ms clock, and stock firmware sends each change as soon as the USB endpoint is free. It does not wait or group, so a 2 to 8ms finger gap reliably splits across polls. NOBD replaces that with a deliberate window, sized to a finger gap (5ms) and anchored to your press, so the presses group instead of split.
+NOBD adds a short window on the controller, sized to a finger gap (5ms) and anchored to your first press. Presses that land inside it are sent together, so the frame read can't fall between them.
 
 ## What NOBD does and does not do
 
@@ -55,7 +52,9 @@ Cheating fabricates intent. An aimbot aims for you, a macro presses for you, OBD
 
 NOBD breaks no existing tournament rule. It is not a macro, turbo, rapid-fire, or compound input. Whether a tournament should write a rule about it is a decision for tournament organizers and the community, not for us, and not for any other firmware project.
 
-**And this is not new — someone finally measured it.** Independent testing by VodkaGobalsky (a relay rig pressing two buttons at fixed delays, with a direct-to-arcade baseline as the control) found that older, slower-polling fightstick boards register simultaneous inputs *more* consistently than newer fast ones — the Xbox 360 TE even beat the arcade itself — and that boards at the *same* USB speed perform differently. That means fightstick hardware has been quietly conditioning your input for years, invisibly, inside closed firmware nobody can read. A board being more consistent at simultaneous inputs is the historical norm, not a violation of it. So "if it performs better than a Brook it must be doing something outside the scope of a normal PCB" has the history backwards: the good old boards already performed better — NOBD is just the open, deliberate version of something the boards people already trust have been doing in the dark. (Community measurement; the test pins it on poll rate, but same-speed boards differing means firmware conditioning is also at play — exact mechanism unknowable because those boards are closed.)
+**There is a precedent on retail hardware.** VodkaGobalsky's relay test first caught it, and lethalmonk6's Pico test confirmed it: the Xbox 360 Mad Catz TE/SE board registers both buttons 100 times out of 100 at gaps up to 3ms, where the other boards tested split them roughly 1 time in 5. It groups presses, much like NOBD does, inside closed firmware nobody can read. It has been sold and used at tournaments for years. It is one board, not the norm: the other boards tested follow the expected split rate. ([Details and numbers](WHY-NOBD.md#the-one-board-that-groups-the-xbox-360-mad-catz-te).)
+
+The differences: NOBD's window is 5ms by default instead of about 3ms, it is a setting the player can change or turn off, and the code is public so anyone can check exactly what it does.
 
 ## On being one implementation among many
 
