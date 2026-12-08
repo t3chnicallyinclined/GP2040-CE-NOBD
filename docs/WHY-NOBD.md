@@ -2,7 +2,7 @@
 
 **First, a big thank you to the community.** People built test rigs, ran thousands of dashes, posted their raw data, and kept pushing until the answers were solid. Special thanks to **lethalmonk6** and **VodkaGobalsky**, whose testing is the backbone of this page, and to everyone else who tested boards, asked hard questions, and called out what didn't hold up. Their work found where my original explanation was wrong, and this page is more accurate because of it. That's exactly how this should work.
 
-And thank you to everyone who has downloaded, flashed, played on and talked about NOBD. The firmware has passed 1,100 downloads on GitHub, and it's still going strong. Thanks for all the support.
+And thank you to everyone who has downloaded, flashed, played on and talked about NOBD. Together, the firmware and the NOBD desktop app have passed 1,650 downloads on GitHub, and it's still going strong. Thanks for all the support.
 
 NOBD rests on one claim: **Marvel vs. Capcom 2 reads the controller once per frame and only dashes when both punches are new on the same read, so a two-button press that lands a few milliseconds apart sometimes splits across the frame boundary.** That happens on every controller, at every polling rate, on Steam and on Dreamcast. NOBD's sync window closes that gap on the controller. This document is the evidence. For what NOBD is and why we think it is fair, see the **[Position Statement](POSITION.md)**.
 
