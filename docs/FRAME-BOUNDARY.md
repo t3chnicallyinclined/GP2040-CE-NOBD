@@ -1,8 +1,8 @@
 # Two-Button Inputs and the Frame Boundary
 
-Last checked: 21 November 2026
+Last checked: 21 November 2026. Xbox 360 TE section updated 7 December 2026 with newer test results.
 
-A two-button press splitting across the frame boundary is a known issue that fighting games have been coding around since at least 1999. Marvel vs. Capcom 2 never did, and at least one old controller board, the Xbox 360 TE, appears to bridge the gap in hardware. Others, such as the Obsidian and Agetec, are suspected of the same but have not been tested. This page lists what is known, with sources; every link and quote was fetched and checked on the date above.
+A two-button press splitting across the frame boundary is a known issue that fighting games have been coding around since at least 1999. Marvel vs. Capcom 2 never did, and at least one old controller board, the Xbox 360 TE, bridges the gap in hardware. Others, such as the Qanba Obsidian, are suspected of the same but have not been tested. This page lists what is known, with sources; every link and quote was fetched and checked on the date above.
 
 ## The facts in brief
 
@@ -12,16 +12,30 @@ A two-button press splitting across the frame boundary is a known issue that fig
 - **Reference pages describe the allowance as deliberate.** Dustloop: "Kara cancels were put in by developers as a way to make inputs a bit more lenient."
 - **Some games never added it.** Marvel vs. Capcom 2 requires both buttons on the same frame, on Dreamcast and on Steam. Tekken 7, Samurai Shodown and Garou are also strict.
 - **The PC version reads on a software clock.** The Dreamcast read is timed by the video hardware. The Steam read is timed by the game's own loop, and its spacing varies from read to read.
-- **At least one controller board appears to bridge the gap in hardware.** The Xbox 360 TE registered 300 out of 300 presses at a 5 ms gap, where about 70% is expected.
+- **At least one controller board bridges the gap in hardware.** The Xbox 360 TE registered every press at gaps up to 3 ms, 5 runs of 100, where about 82% is expected at 3 ms.
 - **NOBD does the same thing on the controller, in the open.** It costs up to 5 ms on a lone press.
 
 ## Why two buttons split
 
 A game of this era reads the controller once per frame, every 16.7 ms. Two buttons pressed "together" are really a few milliseconds apart. If the read lands between them, the game sees one button on one frame and the other on the next, and a dash comes out as a jab.
 
-For a controller board that passes presses straight through, the chance of a clean read is 1 minus the gap divided by 16.7 ms: about 88% at a 2 ms gap, 70% at 5 ms and 40% at 10 ms. The board's polling rate does not change that average. A slower poll makes splits rarer but larger, and the two cancel. This is arithmetic, not a measurement.
+For a controller board that passes presses straight through, the chance of a clean read is 1 minus the gap divided by 16.7 ms: about 88% at a 2 ms gap, 70% at 5 ms and 40% at 10 ms. The board's polling rate does not change that average. A slower poll makes splits rarer but larger, and the two cancel. Community testing has since measured this: lethalmonk6 ran this firmware with the sync window off at 1000, 500, 250 and 125 Hz and got 85.6, 81.8, 82.2 and 82.8 dashes out of 100 at a 3 ms gap, against about 82 expected ([PCB Dash Testing](https://docs.google.com/spreadsheets/d/1SEAjRUAZCXWzIu7c6LspJc8oNkgfAmZ3ynQ_aBzLxtU)).
 
-## The Xbox 360 TE scored 100 out of 100 at a 5 ms gap
+## The Xbox 360 TE groups presses up to about 3 ms apart
+
+lethalmonk6 tested seven boards on the Steam collection with a Raspberry Pi Pico driving the buttons electronically, no relays: 5 runs of 100 dashes at each gap ([PCB Dash Testing](https://docs.google.com/spreadsheets/d/1SEAjRUAZCXWzIu7c6LspJc8oNkgfAmZ3ynQ_aBzLxtU)). The Mad Catz TE/SE Xbox 360 board scored 100 in every run at 0, 1, 2 and 3 ms, then fell to the normal line.
+
+| Board (Steam, average of 5 runs) | 1 ms | 2 ms | 3 ms | 4 ms | 5 ms | 6 ms |
+| --- | --- | --- | --- | --- | --- | --- |
+| Expected for a pass-through board | 94 | 88 | 82 | 76 | 70 | 64 |
+| **Mad Catz TE/SE, Xbox 360, 250 Hz** | **100** | **100** | **100** | 75.2 | 76.8 | 63.2 |
+| Akishop PS360+, 250 Hz | 92.8 | 93.0 | 86.4 | 78.2 | 76.6 | not run |
+| Brook UFB-Fusion, 1000 Hz | not run | not run | 81.0 | 76.4 | 67.2 | 65.0 |
+| Stock GP2040-CE 0.7.12, 1000 Hz | not run | not run | 84.4 | 76.8 | 70.0 | 65.0 |
+
+The PS360+ sits a few points above the expected line at 2 to 5 ms but never reaches 100; with one test, that is unexplained rather than proven.
+
+### The earlier relay test
 
 In VodkaGobalsky's relay test, the Xbox 360 Round 1 TE board registered every two-button press at gaps of 0, 2 and 5 ms: 300 out of 300 at 5 ms, where a pass-through board is expected to land about 70%. The Brook boards and the arcade hardware, on the same rig, followed the expected line.
 
@@ -41,11 +55,11 @@ The write-up says of the Xbox 360 board: "If your presses are close enough, the 
 
 What this does and does not show:
 
-- **The board is grouping presses.** 100% up to 5 ms, then about 68% at 10 ms, is what a board that holds presses for roughly 5 ms would produce. A 10 ms gap then behaves like a 5 ms one.
+- **The board is grouping presses.** Both tests agree on that. The relay test put the window at about 5 ms; the Pico test, which has no relay timing error, puts it at about 3 ms. The Pico figure is the better one.
 - **Slow polling alone cannot explain it.** The write-up credits polling rate, but a slower poll makes splits rarer and larger in equal measure, so it cannot lift a board to 100%. Something in that board's firmware is holding the first press.
-- **The relay rig is imprecise, by the author's own note.** Relay timing varies by a few milliseconds. That cannot produce a perfect score on one board and an ordinary one on another using the same relays. So even if the exact percentages are off, the difference between the boards still points to something in the Xbox 360 TE's firmware.
+- **The relay rig is imprecise, by the author's own note.** Relay timing varies by a few milliseconds, which is why its 5 ms figure was off. It still caught the right board: the difference between the TE and the others held up on the Pico rig.
 - **Caveats.** The sheet's runs are not labelled by platform. Two arcade runs match the strict Alpha 3 pattern and are shown here; a third arcade run matches the lenient Capcom vs. SNK 2 and is left out. The Marvel vs. Capcom 2 tabs are in the sheet but not the write-up, and there is no Xbox 360 run for that game.
-- **Not yet tested:** other older boards people suspect of the same behaviour, such as the Qanba Obsidian and Agetec sticks.
+- **Not yet tested:** other boards people suspect of the same behaviour, such as the Qanba Obsidian and other Mad Catz boards (the PS3 TE, TE2 and TE S+).
 
 ## Marvel vs. Capcom 2 gives no slack
 
@@ -152,7 +166,7 @@ The same method, hold the first press and then send both, appears in these place
 | Where | Hold time | Runs in | Source |
 | --- | --- | --- | --- |
 | **NOBD sync window** | **About 5 ms** | **The controller** | [GP2040-CE-NOBD](https://github.com/t3chnicallyinclined/GP2040-CE-NOBD) |
-| Xbox 360 TE board | About 5 ms, inferred from test results | The controller | Vodka's test above; the firmware is closed, so the mechanism is not confirmed |
+| Xbox 360 TE board | About 3 ms, inferred from test results | The controller | lethalmonk6's and Vodka's tests above; the firmware is closed, so the mechanism is not confirmed |
 | Ikemen GO | 1 frame (16.7 ms), on by default | The game engine | [input.go](https://github.com/ikemen-engine/Ikemen-GO/blob/master/src/input.go#L635) |
 | Dead or Alive 5 | 1 frame (16.7 ms) | The game | [forum post](https://www.freestepdodge.com/goto/post?id=357790) |
 | The King of Fighters XIII | 4 frames (67 ms) on normals | The game | [Orochinagi](https://orochinagi.com/?p=24120) |
@@ -193,12 +207,14 @@ A player who does not need two-button consistency is better off with the window 
 
 ## NOBD and the Xbox 360 TE side by side
 
-If Vodka's result holds, both make two presses about 5 ms apart arrive together. What differs is what is known about each and who controls it.
+Both make two presses a few milliseconds apart arrive together: about 3 ms on the TE, 5 ms by default on NOBD. What differs is what is known about each and who controls it.
 
 |  | Xbox 360 TE | NOBD |
 | --- | --- | --- |
-| Effect on a 5 ms gap | 100 out of 100 in Vodka's test | Grouped, by design |
-| How it is known | One relay test; the mechanism is inferred | Open source; the code states it |
+| Window | About 3 ms, measured | 5 ms by default, adjustable |
+| Effect on a 3 ms gap | 100 out of 100 in every run of lethalmonk6's test | Grouped, by design |
+| Effect on a 4 ms gap | About 75 out of 100, the normal rate | Grouped, by design |
+| How it is known | Two community tests; the mechanism is inferred | Open source; the code states it |
 | Why it does it | Unknown. Possibly a side effect of how the board debounces or scans its buttons | On purpose |
 | Can the player adjust it | No | Yes, the window length is a setting |
 | Can an organiser inspect it | No, the firmware is closed | Yes |
@@ -224,7 +240,7 @@ Capcom vs. SNK 2 is the opposite case in Vodka's data: on arcade hardware it sta
 - **It is common, not universal.** Tekken 7, Samurai Shodown and Garou are strict, and The King of Fighters cut its window from 4 frames to 1 to reduce lag.
 - **Most sources are community wikis.** No statement from Capcom, Arc System Works, SNK or Bandai Namco developers on two-button timing was found. The King of Fighters and Dead or Alive rows each rest on one community post.
 - **Nothing says why Marvel vs. Capcom 2 is strict.** The code shows that it is. Whether that was a decision or simply never addressed is unknown.
-- **The Xbox 360 TE result is one test.** It used relays, 100 presses per gap, and the board's firmware is closed. It should be repeated with a more precise rig, one that drives the inputs electronically with no relays, along with the other older boards people suspect.
+- **The Xbox 360 TE window is inferred, not read from code.** Two community tests agree it groups; the relay-free Pico test puts the window at about 3 ms. The board's firmware is closed, and other boards people suspect have not been tested.
 - **Years in the tables** are as given by the wikis and were not checked one by one, apart from the two release dates cited to Wikipedia.
 
 ## How the links were checked

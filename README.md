@@ -6,7 +6,7 @@
 
 **NOBD makes the two buttons you actually pressed land on the same frame.**
 
-It's USB polling with the window aimed at your finger. 1000Hz USB shrank the game's 16ms input frame down to 1ms and started splitting your two-button inputs across frames. That's the dropped dash. NOBD groups your simultaneous presses back onto the same frame: same buttons, you press both, it only changes *when* they land, and it costs a few milliseconds to do it. (The name stands for No OBD, as in the opposite of a One Button Dash macro.)
+MvC2 reads your stick once per frame and only dashes when both punches are new on the same read. Your fingers land a few milliseconds apart, so sometimes the read falls between them and you get a jab. That's the dropped dash. NOBD groups your simultaneous presses onto the same frame: same buttons, you press both, it only changes *when* they land, and it costs a few milliseconds to do it. (The name stands for No OBD, as in the opposite of a One Button Dash macro.)
 
 Proven for MvC2 dashes. The same fix applies to any era fighter that needs two buttons at once:
 
@@ -172,7 +172,7 @@ Wipe and re-format the VMU. Requires typing "FORMAT" to confirm — all saves ar
 
 ### Input Timing for Dreamcast
 
-Debounce and NOBD sync windows are generally unnecessary in Dreamcast mode. The 16ms Maple Bus polling interval acts as a natural sync window — simultaneous presses within that window always land on the same frame. The default for fresh installs is Stock Debounce 0 (raw passthrough).
+The Dreamcast reads the controller once per frame, the same as the Steam version, so a two-button press can split across the frame boundary on Dreamcast too. Whether to use a sync window in Dreamcast mode is your choice. The default for fresh installs is Stock Debounce 0 (raw passthrough).
 
 <!-- SCREENSHOT: Input timing section showing the Dreamcast debounce hint -->
 ![Dreamcast debounce hint placeholder](docs/images/dc-debounce-hint-placeholder.png)
@@ -181,7 +181,7 @@ Debounce and NOBD sync windows are generally unnecessary in Dreamcast mode. The 
 
 ## Why NOBD?
 
-The short version: when you press two buttons "simultaneously," your fingers are actually 2–8ms apart. At 1000Hz USB polling, that gap splits your inputs across USB frames. In MvC2 — a 25-year-old arcade game with zero input leniency — that means a stray jab instead of a dash.
+The short version: when you press two buttons "simultaneously," your fingers are actually a few milliseconds apart. MvC2 reads the controller once per frame (every 16.7ms) with zero input leniency, so if that read lands between your two presses, you get a stray jab instead of a dash. That happens on every controller and at every polling rate; community testing showed polling rate makes no difference.
 
 NOBD holds the first press for up to 5ms so both buttons commit on the same frame. Nothing added, nothing invented — just your two presses arriving together instead of split by a timing boundary you can't see or control.
 
